@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Anniversary Oluwafemi & Victoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f2027;
+      --bg2: #203a43;
+      --accent: #ff6b6b;
+      --accent-2: #ffd166;
+      --glass: rgba(255,255,255,0.06);
+      --card-w: min(760px, 92%);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(255,107,107,0.08), transparent), linear-gradient(135deg,var(--bg1),var(--bg2));
+      color: #fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 16px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .card{
+      width:var(--card-w);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:36px;
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      position:relative;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .card::before, .card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(40px);
+      opacity:0.35;
+      pointer-events:none;
+    }
+    .card::before{
+      width:420px;height:420px;left:-120px;top:-160px;background:linear-gradient(45deg,var(--accent),transparent);
+    }
+    .card::after{
+      width:300px;height:300px;right:-80px;bottom:-120px;background:linear-gradient(45deg,var(--accent-2),transparent);
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo-heart{
+      width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,#fff2,transparent);display:grid;place-items:center;border:1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35) inset;
+    }
+    .logo-heart svg{width:36px;height:36px;transform:translateY(-2px)}
+
+    h1{
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4.2vw, 36px);
+      margin:0;
+      line-height:1.02;
+      letter-spacing: -0.4px;
+      color: #fff;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    p.lead{
+      margin:6px 0 0 0;color:rgba(255,255,255,0.78);font-size:14px;font-weight:500
+    }
+
+    .stage{
+      margin-top:22px;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .message {
+      flex:1 1 420px;
+      padding:28px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.45);
+      position:relative;
+    }
+
+    .message .big{
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5.8vw, 56px);
+      margin:0 0 8px 0;
+      letter-spacing:-1px;
+      color:var(--accent-2);
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .message .sub{
+      margin:0;color:#fff;font-weight:600;opacity:0.95;font-size:18px
+    }
+
+    .controls{
+      display:flex;gap:12px;align-items:center;flex-direction:column;min-width:220px
+    }
+    .controls button{
+      width:100%;padding:12px 14px;border-radius:10px;border:none;font-weight:600;cursor:pointer;font-size:15px;
+      background:linear-gradient(90deg,var(--accent),#ff8b8b);color:#111;box-shadow: 0 6px 18px rgba(255,107,107,0.12);
+    }
+    .controls button.secondary{background:transparent;color:var(--accent-2);border:1px solid rgba(255,255,255,0.06);box-shadow:none}
+
+    footer{margin-top:18px;text-align:center;color:rgba(255,255,255,0.65);font-size:13px}
+
+    .floating-hearts{position:absolute;inset:0;pointer-events:none;}
+    .heart{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity;}
+
+    @media (max-width:640px){
+      .controls{min-width:auto;flex-direction:row;width:100%}
+      .controls button{flex:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="article" aria-label="Anniversary card">
+    <header>
+      <div class="logo-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 21s-6.716-4.35-9.477-7.12C-1.063 9.843 3.555 4 7.5 7.5 9.59 9.31 12 11 12 11s2.41-1.69 4.5-3.5C20.445 4 25.063 9.843 21.477 13.88 18.716 16.65 12 21 12 21z" fill="url(#g)" opacity="0.95"/>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff8b8b"/>
+              <stop offset="1" stop-color="#ff6b6b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <h1>Oluwafemi ❤️ Victoria</h1>
+        <p class="lead">Celebrating 2 years of love, laughter, and togetherness.</p>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="message" id="messageCard">
+        <div class="big" id="typedLine">I love you, Victoria</div>
+        <p class="sub" id="subLine">Happy anniversary to us — two beautiful years and forever to go 💕</p>
+        <div class="floating-hearts" id="hearts"></div>
+      </div>
+
+      <div class="controls">
+        <button id="revealBtn">Reveal & Celebrate</button>
+        <button class="secondary" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <footer>Made with ❤️ by Oluwafemi — Dedicated to Victoria</footer>
+  </div>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const typedLine = document.getElementById('typedLine');
+    const subLine = document.getElementById('subLine');
+    const heartsContainer = document.getElementById('hearts');
+
+    const fullText = 'I love you, Victoria. Happy anniversary to us.';
+
+    function typeText(el, text, speed=45){
+      el.textContent = '';
+      let i=0;
+      return new Promise(resolve => {
+        const t = setInterval(()=>{
+          el.textContent += text[i++] || '';
+          if(i>text.length){ clearInterval(t); resolve(); }
+        }, speed)
+      })
+    }
+
+    function createHeart(xFrac){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = Math.random()*18 + 12;
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.innerHTML = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><path d="M12 21s-6.716-4.35-9.477-7.12C-1.063 9.843 3.555 4 7.5 7.5 9.59 9.31 12 11 12 11s2.41-1.69 4.5-3.5C20.445 4 25.063 9.843 21.477 13.88 18.716 16.65 12 21 12 21z" fill="rgba(255,107,107,0.95)"/></svg>`;
+      const startX = (xFrac || Math.random()) * 100;
+      h.style.left = startX + '%';
+      h.style.bottom = '-10%';
+      heartsContainer.appendChild(h);
+
+      const drift = (Math.random()-0.5)*40;
+      const rise = 120 + Math.random()*60;
+      const duration = 3800 + Math.random()*2200;
+      h.animate([
+        { transform: `translate(-50%,0) translateY(0px) translateX(0px) scale(0.6)`, opacity:0 },
+        { transform: `translate(-50%,-${rise}px) translateX(${drift}px) scale(1)`, opacity:1 },
+        { transform: `translate(-50%,-${rise+30}px) translateX(${drift*1.4}px) scale(0.8)`, opacity:0 }
+      ],{duration, easing:'cubic-bezier(.2,.8,.2,1)'});
+
+      setTimeout(()=>h.remove(), duration+50);
+    }
+
+    function burstHearts(count=18){
+      for(let i=0;i<count;i++){
+        setTimeout(()=>createHeart(), i*80);
+      }
+    }
+
+    function reveal(){
+      revealBtn.disabled = true;
+      typeText(typedLine, fullText, 45).then(()=>{
+        subLine.animate([{ transform:'scale(0.98)'},{ transform:'scale(1.02)'},{ transform:'scale(1)'}],{duration:900,easing:'ease-out'});
+        burstHearts(26);
+        setTimeout(()=>{ revealBtn.disabled = false; }, 1600);
+      });
+    }
+
+    function reset(){
+      typedLine.textContent = 'I love you, Victoria';
+      heartsContainer.innerHTML='';
+    }
+
+    revealBtn.addEventListener('click', reveal);
+    resetBtn.addEventListener('click', reset);
+
+    setInterval(()=>{ createHeart(0.2 + Math.random()*0.6); }, 2500);
+  </script>
+</body>
+</html>
